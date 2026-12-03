@@ -17,11 +17,13 @@ export default function Home() {
         <div className="shell hero-grid">
           <div className="intro">
             <p className="eyebrow"><span />{shopName}</p>
-            <h1 id="headline">오늘 밥상에,<br /><em>생선 한 마리.</em></h1>
+            <h1 id="headline">가을 밥상에,<br /><em>생선 한 마리.</em></h1>
             <p className="lede">노릇한 생선구이부터 자작한 생선조림까지.<br />오늘 저녁에 어울리는 생선을 골라보세요.</p>
             <a className="button" href="#fish">생선 둘러보기</a>
           </div>
-          <img className="portrait" src="/portrait.webp" width="1050" height="1050" fetchPriority="high" alt="앞치마를 입고 생선을 담은 나무 도마를 든 가게 주인" />
+          <div className="portrait-frame">
+            <img className="portrait" src="/portrait.webp" width="1050" height="1050" fetchPriority="high" alt="앞치마를 입고 생선을 담은 나무 도마를 든 가게 주인" />
+          </div>
         </div>
       </section>
       <section className="shell selection" id="fish">
