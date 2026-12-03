@@ -75,6 +75,10 @@ details p { padding: 0 0 14px }
 dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; margin: 0 }
 dd { margin: 0 }
 dd a { text-decoration: underline }
+.shop-map { margin-top: 32px }
+.shop-map-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 14px }
+.shop-map-header h3 { margin: 0 }
+.shop-map iframe { display: block; width: 100%; height: clamp(270px, 37vw, 380px); border: 0; border-radius: 14px; background: var(--cream) }
 .footer { min-height: 68px; color: var(--muted); font-size: .9rem }
 
 @media (max-width: 850px) {

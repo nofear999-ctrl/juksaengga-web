@@ -1,5 +1,5 @@
 import Hero from './hero'
-import { business, fish, shopName } from '../lib/shop'
+import { business, fish, shopLocation, shopName } from '../lib/shop'
 
 const tips = [
   { title: '팬에서 노릇하게 굽기', text: '생선의 겉면 물기를 닦고 팬에 기름을 얇게 둘러요. 한쪽 면이 노릇해지고 팬에서 쉽게 떨어질 때 뒤집어요.' },
@@ -59,7 +59,17 @@ export default function Home() {
             {phone && <><dt>전화</dt><dd><a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a></dd></>}
           </dl>
         </div>
-      </div></section>
+      </div>
+        <div className="shell shop-map">
+          <div className="shop-map-header">
+            <h3>찾아오시는 길</h3>
+            <a className="button" href={shopLocation.naverUrl} target="_blank" rel="noopener noreferrer">
+              네이버지도에서 위치 보기
+            </a>
+          </div>
+          <iframe title="죽은척하는 생선가게 방문 위치 지도 (OpenStreetMap)" src={shopLocation.mapUrl} loading="lazy" />
+        </div>
+      </section>
     </main>
     <footer className="shell footer"><span>{shopName}</span><a href="#top">맨 위로</a></footer>
   </>
