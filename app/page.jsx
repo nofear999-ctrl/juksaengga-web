@@ -1,5 +1,5 @@
 import Hero from './hero'
-import { fish, shopName } from '../lib/shop'
+import { business, fish, shopName } from '../lib/shop'
 
 const tips = [
   { title: '팬에서 노릇하게 굽기', text: '생선의 겉면 물기를 닦고 팬에 기름을 얇게 둘러요. 한쪽 면이 노릇해지고 팬에서 쉽게 떨어질 때 뒤집어요.' },
@@ -9,7 +9,7 @@ const tips = [
 
 export default function Home() {
   const phone = process.env.SHOP_PHONE
-  const address = process.env.SHOP_ADDRESS
+  const address = process.env.SHOP_ADDRESS?.trim() || business.address
   const hours = process.env.SHOP_HOURS
 
   return <>
@@ -47,11 +47,16 @@ export default function Home() {
       </section>
       <section className="visit" id="shop"><div className="shell visit-grid">
         <div><h2>가게 안내</h2><p>{shopName}</p></div>
-        <div>{address || hours || phone ? <dl>
-          {address && <><dt>주소</dt><dd>{address}</dd></>}
-          {hours && <><dt>영업시간</dt><dd>{hours}</dd></>}
-          {phone && <><dt>전화</dt><dd><a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a></dd></>}
-        </dl> : <p>주소, 영업시간, 연락처를 준비 중입니다.</p>}</div>
+        <div>
+          <dl>
+            <dt>대표자</dt><dd>{business.owner}</dd>
+            <dt>사업자등록번호</dt><dd>{business.registrationNumber}</dd>
+            <dt>사업장 주소</dt><dd>{address}</dd>
+            <dt>업종</dt><dd>{business.category}</dd>
+            {hours && <><dt>영업시간</dt><dd>{hours}</dd></>}
+            {phone && <><dt>전화</dt><dd><a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a></dd></>}
+          </dl>
+        </div>
       </div></section>
     </main>
     <footer className="shell footer"><span>{shopName}</span><a href="#top">맨 위로</a></footer>
