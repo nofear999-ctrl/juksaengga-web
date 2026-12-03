@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import Hero from './hero'
 import { business, fish, shopLocation, shopName } from '../lib/shop'
 
@@ -18,6 +19,7 @@ export default function Home() {
         <a className="brand" href="#top"><span className="mark" aria-hidden="true"><i /></span>{shopName}</a>
         <nav aria-label="주 메뉴">
           <a href="#fish">생선 둘러보기</a>
+          <Link href="/products/mackerel">고등어</Link>
           <a href="#tips">조리 가이드</a>
           <a href="#sns">SNS</a>
           <a className="visit-link" href="#shop">가게 안내</a>

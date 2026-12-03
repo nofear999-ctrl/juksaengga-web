@@ -1,0 +1,46 @@
+.page {
+  --sea: #193b42;
+  --sea-light: #e9f1ef;
+  --quiet: #4c6668;
+  background: #fffdf8;
+  color: var(--sea);
+}
+.breadcrumb {
+  display: flex;
+  gap: 10px;
+  padding-block: 23px 16px;
+  color: var(--quiet);
+  font-size: .9rem;
+}
+.breadcrumb a { text-decoration: underline; text-underline-offset: 3px }
+.hero, .processGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+}
+.hero { padding-block: 6px clamp(40px, 7vw, 92px) }
+.page figure { margin: 0 }
+.page figure img { width: 100%; height: auto; display: block; border-radius: 16px }
+.page figcaption { color: var(--quiet); margin-top: 8px; font-size: .875rem }
+.summary { padding-block: 12px }
+.category { margin-bottom: 14px; color: #8e472e; font-weight: 800 }
+.summary h1 { font-size: clamp(3rem, 7vw, 6.1rem); letter-spacing: -.085em; line-height: 1.06; margin-bottom: 18px }
+.lead { max-width: 34ch; color: var(--quiet); font-size: 1.1rem; margin-bottom: 24px }
+.primary { display: inline-flex; min-height: 46px; align-items: center; padding-inline: 18px; border-radius: 6px; background: var(--sea); color: #fff; font-weight: 750 }
+.primary:hover { background: #28545a }
+.process { background: var(--sea-light); padding-block: clamp(36px, 7vw, 84px) }
+.processGrid { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr) }
+.processCopy p { margin: 14px 0 0; color: var(--quiet); max-width: 32ch }
+.section { padding-block: clamp(36px, 6vw, 68px) }
+.cookingGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px }
+.cookingGrid article { background: #f8eee2; padding: 22px; border-radius: 12px }
+.cookingGrid p, .info p { color: var(--quiet) }
+.cookingGrid p { margin-bottom: 0 }
+.info { border-top: 1px solid #d8e3e1 }
+.info p { margin-top: 10px }
+@media (max-width: 680px) {
+  .hero, .processGrid, .cookingGrid { grid-template-columns: 1fr }
+  .hero { gap: 16px }
+  .processCopy br { display: none }
+}
