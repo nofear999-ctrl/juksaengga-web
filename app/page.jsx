@@ -1,4 +1,11 @@
+import Hero from './hero'
 import { fish, shopName } from '../lib/shop'
+
+const tips = [
+  { title: '팬에서 노릇하게 굽기', text: '생선의 겉면 물기를 닦고 팬에 기름을 얇게 둘러요. 한쪽 면이 노릇해지고 팬에서 쉽게 떨어질 때 뒤집어요.' },
+  { title: '무를 깔고 생선조림 만들기', text: '냄비 바닥에 무를 깔고 생선과 양념을 올려요. 끓는 동안 국물을 생선 위에 끼얹으면 위쪽에도 양념이 고르게 배어요.' },
+  { title: '채소와 함께 생선 찌기', text: '김이 오른 찜기에 대파나 양파를 먼저 깔고 생선을 올려요. 생선이 익으면 간장과 레몬즙을 곁들여도 좋아요.' },
+]
 
 export default function Home() {
   const phone = process.env.SHOP_PHONE
@@ -7,31 +14,36 @@ export default function Home() {
 
   return <>
     <header className="top" id="top">
-      <div className="shell nav">
+      <div className="shell header">
         <a className="brand" href="#top"><span className="mark" aria-hidden="true"><i /></span>{shopName}</a>
-        <nav aria-label="주 메뉴"><a href="#fish">생선 둘러보기</a><a href="#shop">가게 안내</a></nav>
+        <nav aria-label="주 메뉴">
+          <a href="#fish">생선 둘러보기</a>
+          <a href="#tips">조리 가이드</a>
+          <a className="visit-link" href="#shop">가게 안내</a>
+        </nav>
       </div>
     </header>
     <main>
-      <section className="hero" aria-labelledby="headline">
-        <div className="shell hero-grid">
-          <div className="intro">
-            <p className="eyebrow"><span />{shopName}</p>
-            <h1 id="headline">가을 밥상에,<br /><em>생선 한 마리.</em></h1>
-            <p className="lede">노릇한 생선구이부터 자작한 생선조림까지.<br />오늘 저녁에 어울리는 생선을 골라보세요.</p>
-            <a className="button" href="#fish">생선 둘러보기</a>
-          </div>
-          <div className="portrait-frame">
-            <img className="portrait" src="/portrait.webp" width="1050" height="1050" fetchPriority="high" alt="앞치마를 입고 생선을 담은 나무 도마를 든 가게 주인" />
-          </div>
-        </div>
+      <Hero />
+      <section className="shell categories" aria-labelledby="categories-title">
+        <h2 id="categories-title">어떻게 드실래요?</h2>
+        <ul>{fish.map(item => <li key={item.id}><a href={`#${item.id}`}>
+          <img src={item.image} alt="" width="120" height="120" />
+          <span>{item.name}</span>
+        </a></li>)}</ul>
       </section>
-      <section className="shell selection" id="fish">
-        <div className="section-head"><h2>어떻게 드실래요?</h2><p>조리법별 예시입니다. 실제 판매 품목과 가격은 준비 중입니다.</p></div>
-        <ul className="cards">{fish.map(item => <li key={item.id}>
+      <section className="shell selection" id="fish" aria-labelledby="fish-title">
+        <div className="section-head"><h2 id="fish-title">밥상에 어울리는 생선</h2><p>조리법별 예시입니다. 실제 판매 품목과 가격은 준비 중입니다.</p></div>
+        <ul className="cards">{fish.map(item => <li key={item.id} id={item.id}>
           <img src={item.image} alt={item.alt} width="600" height="390" loading="lazy" />
           <div><h3>{item.name}</h3><p>{item.text}</p></div>
         </li>)}</ul>
+      </section>
+      <section className="guides" id="tips" aria-labelledby="tips-title">
+        <div className="shell guides-grid">
+          <div><h2 id="tips-title">집에서 더 맛있게</h2><p>구이·조림·찜을 준비하는 간단한 요령</p></div>
+          <div>{tips.map(tip => <details key={tip.title}><summary>{tip.title}</summary><p>{tip.text}</p></details>)}</div>
+        </div>
       </section>
       <section className="visit" id="shop"><div className="shell visit-grid">
         <div><h2>가게 안내</h2><p>{shopName}</p></div>
