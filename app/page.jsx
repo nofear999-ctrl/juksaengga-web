@@ -52,7 +52,9 @@ export default function Home() {
             <dt>대표자</dt><dd>{business.owner}</dd>
             <dt>사업자등록번호</dt><dd>{business.registrationNumber}</dd>
             <dt>사업장 주소</dt><dd>{address}</dd>
-            <dt>업종</dt><dd>{business.category}</dd>
+            <dt>업태</dt><dd>{business.businessType}</dd>
+            <dt>종목</dt>
+            <dd><ul>{business.businessItems.map(item => <li key={item}>{item}</li>)}</ul></dd>
             {hours && <><dt>영업시간</dt><dd>{hours}</dd></>}
             {phone && <><dt>전화</dt><dd><a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a></dd></>}
           </dl>
