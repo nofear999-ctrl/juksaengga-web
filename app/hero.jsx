@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const slides = [
   { title: <>가을 밥상에,<br />생선 한 마리.</>, description: '오늘 저녁에 어울리는 생선을 골라보세요.', image: '/portrait.webp', alt: '손질한 생선을 담은 도마를 든 가게 주인', link: '#fish', action: '생선 둘러보기' },
@@ -10,7 +10,17 @@ const slides = [
 
 export default function Hero() {
   const [index, setIndex] = useState(0)
+  const [playing, setPlaying] = useState(true)
   const slide = slides[index]
+
+  useEffect(() => {
+    if (!playing) return
+
+    const timer = window.setTimeout(() => {
+      setIndex(current => (current + 1) % slides.length)
+    }, 2000)
+    return () => window.clearTimeout(timer)
+  }, [index, playing])
 
   function move(direction) {
     setIndex(current => (current + direction + slides.length) % slides.length)
@@ -20,7 +30,7 @@ export default function Hero() {
     <section className="hero" aria-label="가을 생선 추천 배너">
       <div className="shell">
         <div className={index === 0 ? 'banner portrait-banner' : 'banner food-banner'}>
-          <div className="banner-content" aria-live="polite">
+          <div className="banner-content" aria-live={playing ? "off" : "polite"}>
             <h1>{slide.title}</h1>
             <p>{slide.description}</p>
             <a className="button" href={slide.link}>{slide.action}</a>
@@ -33,6 +43,9 @@ export default function Hero() {
             <button type="button" key={item.image} className="dot" aria-label={`배너 ${position + 1}`} aria-pressed={position === index} onClick={() => setIndex(position)} />
           ))}
           <button type="button" className="step" onClick={() => move(1)} aria-label="다음 배너">›</button>
+          <button type="button" className="playback" onClick={() => setPlaying(current => !current)}>
+            {playing ? '일시정지' : '자동 재생'}
+          </button>
         </div>
       </div>
     </section>

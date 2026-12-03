@@ -43,6 +43,7 @@ nav a:hover, .footer a:hover { text-decoration: underline; text-underline-offset
 .controls { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 10px 0 }
 .controls button { display: grid; place-items: center; width: 32px; height: 36px; background: transparent; border: 0; color: var(--accent); border-radius: 20px }
 .controls .step { font-size: 1.65rem }
+.controls .playback { width: auto; padding-inline: 10px; font-size: .875rem; font-weight: 700 }
 .controls button:hover { background: var(--cream) }
 .dot::before { content: ""; width: 8px; height: 8px; border: 1px solid var(--accent); border-radius: 50% }
 .dot[aria-pressed="true"]::before { background: var(--accent); width: 10px; height: 10px }
