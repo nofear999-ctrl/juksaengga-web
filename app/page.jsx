@@ -19,6 +19,7 @@ export default function Home() {
         <nav aria-label="주 메뉴">
           <a href="#fish">생선 둘러보기</a>
           <a href="#tips">조리 가이드</a>
+          <a href="#sns">SNS</a>
           <a className="visit-link" href="#shop">가게 안내</a>
         </nav>
       </div>
@@ -69,6 +70,13 @@ export default function Home() {
           </div>
           <iframe title="죽은척하는 생선가게 방문 위치 지도 (OpenStreetMap)" src={shopLocation.mapUrl} loading="lazy" />
         </div>
+      </section>
+      <section className="shell social" id="sns" aria-labelledby="sns-title">
+        <h2 id="sns-title">가게 SNS</h2>
+        <ul className="social-links">
+          <li><a href="https://www.instagram.com/goodfish99999/" target="_blank" rel="noopener noreferrer">인스타그램 <span>@goodfish99999</span></a></li>
+          <li><a href="https://www.youtube.com/channel/UClttprSP8yEPi0eS9oLrQgA" target="_blank" rel="noopener noreferrer">유튜브 <span>{shopName}</span></a></li>
+        </ul>
       </section>
     </main>
     <footer className="shell footer"><span>{shopName}</span><a href="#top">맨 위로</a></footer>

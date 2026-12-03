@@ -79,6 +79,12 @@ dd a { text-decoration: underline }
 .shop-map-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 14px }
 .shop-map-header h3 { margin: 0 }
 .shop-map iframe { display: block; width: 100%; height: clamp(270px, 37vw, 380px); border: 0; border-radius: 14px; background: var(--cream) }
+.social { padding-block: 38px; border-bottom: 1px solid var(--line) }
+.social h2 { margin-bottom: 16px; font-size: 1.45rem }
+.social-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px }
+.social-links a { display: grid; gap: 4px; height: 100%; padding: 14px 18px; border: 1px solid var(--line); border-radius: 10px; font-weight: 800 }
+.social-links a:hover { background: var(--cream); color: var(--accent) }
+.social-links span { color: var(--muted); font-size: .875rem; font-weight: 400 }
 .footer { min-height: 68px; color: var(--muted); font-size: .9rem }
 
 @media (max-width: 850px) {
